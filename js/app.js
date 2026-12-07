@@ -9,7 +9,7 @@ import { findRelation } from './relation.js';
 import { computeOak, exportOakSvg, OAK_STYLE } from './oak.js';
 import { computeChrono, CHRONO_STYLE } from './chrono.js';
 
-const APP_VERSION = '1.15.2';
+const APP_VERSION = '1.15.3';
 // Fichier de la famille proposé par défaut au premier lancement
 const DEFAULT_URL = 'https://docs.google.com/spreadsheets/d/1GVpEFBoonQ2M5ZG7dK4_bNW2w1BkZXE9ZupN6cHlXYM/edit';
 // Identifiant client Google (OAuth) pour lire le fichier privé avec son compte Google.
@@ -493,7 +493,10 @@ search.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') { e.preventDefault(); pickResult(0); }
   if (e.key === 'Escape') { search.value = ''; results.hidden = true; }
 });
-results.addEventListener('pointerdown', (e) => {
+// Le doigt peut faire défiler la liste : la personne n'est choisie qu'au « clic »
+// (un toucher sans glisser). pointerdown garde seulement le clavier ouvert.
+results.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') e.preventDefault(); });
+results.addEventListener('click', (e) => {
   const li = e.target.closest('li[data-i]');
   if (li) { e.preventDefault(); pickResult(Number(li.dataset.i)); }
 });
