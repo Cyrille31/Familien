@@ -99,7 +99,7 @@ button, input, select { font: inherit; color: inherit; }
 #search:focus { border-color: var(--brand); background: var(--surface); }
 .results {
   position: absolute; left: 0; right: 0; top: 50px; margin: 0; padding: 6px 0; list-style: none;
-  max-height: min(60vh, 420px); overflow: auto;
+  max-height: min(60vh, 420px); overflow: auto; overscroll-behavior: contain;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
 }
 .results li { padding: 10px 16px; cursor: pointer; }
@@ -123,7 +123,9 @@ button, input, select { font: inherit; color: inherit; }
 .t-u .t-band { fill: var(--unknown); }
 .t-root .t-card { stroke: var(--accent); stroke-width: 4; fill: var(--root-fill); }
 .t-spouse .t-card { stroke-dasharray: 5 4; }
-.tree text { fill: var(--text); pointer-events: none; }
+/* :where : sans priorité, pour que les styles propres aux vues chêne et chronologique l'emportent (mode sombre) */
+:where(.tree) text { fill: var(--text); }
+.tree text { pointer-events: none; }
 .t-first { font-size: 15px; font-weight: 700; }
 .t-last { font-size: 12.5px; letter-spacing: .04em; }
 .t-life { font-size: 12px; fill: var(--muted) !important; }
